@@ -2,34 +2,45 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Music Visualizer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🐛 Dancing With Hungry Rainbow Caterpillar</title>
   <style>
-    body {
+    html, body {
       margin: 0;
+      width: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: url('bg/bg.jpg') no-repeat center center fixed;
       background-size: cover;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    #canvas-container, #pose-overlay {
-      position: absolute;
+    #canvas-container, #pose-overlay, #overlay {
+      position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       pointer-events: none;
     }
     #github-note {
       position: fixed;
-      bottom: 10px;
-      right: 15px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      right: 12px;
       background: rgba(0, 0, 0, 0.6);
       color: white;
       font-family: sans-serif;
       font-size: 13px;
-      padding: 10px 12px;
+      padding: 8px 12px;
       border-radius: 8px;
       z-index: 9999;
       text-align: right;
+    }
+    @media (max-width: 767px) {
+      #github-note {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
     }
     #github-note a {
       color: #aaf;
